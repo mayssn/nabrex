@@ -123,17 +123,19 @@
   font-size: 12px;
   line-height: 1.75;
   color: rgba(255, 255, 255, 0.35);
+  min-height: 190px;
 }
 
 /* Small inline link under text (optional) */
-.nbx-service__link {
+.nbx-service__link .nbx-service__cta {
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  margin-top: 14px;
-  font-size: 12px;
+  margin-top: 10px;
+  font-size: 9px;
   color: rgba(255, 255, 255, 0.8);
   opacity: 0.75;
+  font-weight: 400px;
   transition: opacity 250ms ease;
   text-decoration: none;
 }
@@ -161,33 +163,26 @@
   opacity: 1;
 }
 
-.nbx-service__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-
-  font-size: 12px;
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.95);
-  text-decoration: none;
-
-  opacity: 0.9;
-  transition: opacity 200ms ease;
-}
-
 .nbx-service__cta:hover {
   opacity: 1;
 }
 
-/* arrow flips for Arabic */
+/* Make BUTTON look exactly like link */
+button.nbx-service__cta {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+/* arrow */
 .nbx-service__arrow {
   display: inline-block;
   transform: translateY(1px);
-}
-
-[dir='rtl'] .nbx-service__arrow {
-  transform: translateY(1px) rotate(180deg);
 }
 
 /* Responsive */
@@ -196,9 +191,11 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
+
   .nbx-service__text {
     max-width: 520px;
   }
+
   .nbx-services__title {
     font-size: 42px;
   }

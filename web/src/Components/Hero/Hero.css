@@ -1,8 +1,11 @@
 .nbx-hero {
-  position: relative;
-  min-height: 93vh;
+  position: relative; /* ✅ IMPORTANT */
+  min-height: 92vh; /* reduce if you want less “stuck” feel */
   width: 100%;
+  cursor: pointer;
+
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,15 +15,24 @@
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 96%;
+  height: 100%; /* ✅ was 96% */
   object-fit: cover;
+  z-index: 0;
 }
 
 .nbx-hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.55);
+
+  /* OPTION A: lighter wash (reduce number to darken) */
+  background: rgba(255, 255, 255, 0.3); /* ✅ was 0.55 */
+
+  /* OPTION B (alternative): dark overlay instead of white
+  background: rgba(0, 0, 0, 0.25);
+  */
+
+  z-index: 1;
 }
 
 /* center card */
@@ -32,9 +44,10 @@
   padding: 56px 56px;
   text-align: center;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.2);
+  border-radius: 1.5%;
 }
 
-/* logo inside card (your big NABREX GROUP lockup) */
+/* logo inside card */
 .nbx-hero__logo {
   width: min(520px, 100%);
   height: auto;

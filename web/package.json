@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "clean": "find src -name \"*.js\" -or -name \"*.js.map\" -delete",
+    "prebuild": "npm run clean",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

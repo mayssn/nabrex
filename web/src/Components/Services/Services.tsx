@@ -13,8 +13,20 @@ export default function Services({data, lang}: Props) {
 
   const services = Array.isArray(data.services) ? data.services : []
 
+  const fallbackLabel =
+    lang === 'ar' ? 'تواصل معنا للمزيد من المعلومات' : 'Contact us for more info'
+  const arrow = lang === 'ar' ? '←' : '→'
+
+  const openContactOverlay = () => {
+    // Fire a single, consistent event your overlay listens for:
+    // Debug: log when dispatching
+    // eslint-disable-next-line no-console
+    console.log('[Services] dispatching nbx:openContactOverlay')
+    window.dispatchEvent(new CustomEvent('nbx:openContactOverlay'))
+  }
+
   return (
-    <section className="nbx-services">
+    <section id="services" className="nbx-services">
       <div className="nbx-services__bg" />
 
       <div className="nbx-services__inner">
@@ -44,6 +56,8 @@ export default function Services({data, lang}: Props) {
                   ? s.link2Label_ar
                   : s.link2Label_en) || ''
 
+            const shouldUseLink = Boolean(ctaUrl && ctaLabel)
+
             return (
               <div className="nbx-service" key={idx}>
                 <div className="nbx-service__media">
@@ -60,13 +74,20 @@ export default function Services({data, lang}: Props) {
                 <h3 className="nbx-service__title">{serviceTitle}</h3>
                 <p className="nbx-service__text">{serviceText}</p>
 
-                {ctaUrl && ctaLabel && (
+                {shouldUseLink ? (
                   <a className="nbx-service__cta" href={ctaUrl} target="_blank" rel="noreferrer">
                     {ctaLabel}
                     <span className="nbx-service__arrow" aria-hidden>
-                      →
+                      {arrow}
                     </span>
                   </a>
+                ) : (
+                  <button type="button" className="nbx-service__cta" onClick={openContactOverlay}>
+                    {fallbackLabel}
+                    <span className="nbx-service__arrow" aria-hidden>
+                      {arrow}
+                    </span>
+                  </button>
                 )}
               </div>
             )

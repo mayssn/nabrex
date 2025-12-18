@@ -1,5 +1,5 @@
 .nbx-lang-toggle {
-  position: fixed;
+  position: absolute;
   top: 24px;
   right: 32px;
   z-index: 50;

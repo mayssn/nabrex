@@ -1,0 +1,213 @@
+.nbx-ol {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+/* Backdrop */
+.nbx-ol__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+/* Card */
+.nbx-ol__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: min(980px, calc(100vw - 48px));
+  background: rgba(12, 12, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+
+  color: #fff;
+  padding: 34px 34px 26px;
+}
+
+/* Close */
+.nbx-ol__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-size: 26px;
+  line-height: 1;
+}
+.nbx-ol__close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Title */
+.nbx-ol__title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.05;
+  margin: 0 0 22px 0;
+}
+
+/* Two column layout */
+.nbx-ol__twoCol {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  align-items: start;
+  gap: 18px;
+}
+
+.nbx-ol__left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nbx-ol__right {
+  justify-self: end;
+  text-align: right;
+  max-width: 420px;
+  margin-top: 30px;
+}
+
+.nbx-ol__block {
+  min-width: 0;
+}
+
+.nbx-ol__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 0px;
+}
+
+.nbx-ol__value {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.35;
+}
+
+/* copy hover square (30% white) */
+.nbx-ol__copyBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 8px;
+  border-radius: 0px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+  text-decoration: none;
+  text-align: left;
+}
+
+.nbx-ol__copyBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.nbx-ol__location {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0px;
+}
+
+.nbx-ol__maps {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
+}
+.nbx-ol__maps:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.85);
+}
+
+/* WhatsApp hidden on desktop */
+.nbx-ol__whatsapp {
+  display: none;
+}
+
+/* Toast */
+.nbx-ol__toast {
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 10px 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* RTL */
+[dir='rtl'] .nbx-ol__right {
+  justify-self: start;
+  text-align: left;
+}
+[dir='rtl'] .nbx-ol__copyBtn {
+  text-align: right;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nbx-ol__card {
+    padding: 26px 18px 18px;
+    width: calc(100vw - 28px);
+  }
+
+  .nbx-ol__title {
+    font-size: 38px;
+    margin-bottom: 14px;
+  }
+
+  .nbx-ol__twoCol {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .nbx-ol__right {
+    justify-self: start;
+    text-align: left;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  [dir='rtl'] .nbx-ol__right {
+    text-align: right;
+  }
+
+  /* WhatsApp ONLY on mobile */
+  .nbx-ol__whatsapp {
+    display: inline-flex;
+    margin-top: 8px;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+}

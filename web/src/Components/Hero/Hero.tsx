@@ -11,7 +11,13 @@ export default function Hero({data, lang}: {data: any; lang: Lang}) {
   const logoUrl = data.logo ? urlFor(data.logo).width(520).url() : ''
 
   return (
-    <section className="nbx-hero">
+    <section 
+      className="nbx-hero"
+      onClick={() => {
+        const el = document.getElementById('services')
+        if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'})
+      }}
+    >
       <video
         className="nbx-hero__video"
         src={heroVideo}
