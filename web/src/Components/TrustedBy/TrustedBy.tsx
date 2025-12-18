@@ -1,22 +1,34 @@
-import type {Lang} from '../../pages/Home/Home'
+import type {Lang} from '@/pages/Home/Home'
+import './TrustedBy.css'
 
-export default function TrustedBy({data, lang}: {data: any; lang: Lang}) {
+type Props = {
+  data: any
+  lang: Lang
+}
+
+export default function TrustedBy({data, lang}: Props) {
   const title = lang === 'ar' ? data.trustedByTitle_ar : data.trustedByTitle_en
+  const companies = Array.isArray(data.trustedBy) ? data.trustedBy : []
+
+  // labels (uppercase for EN; AR stays as-is)
+  const labels = companies
+    .map((c: any) => (lang === 'ar' ? c?.name_ar : c?.name_en))
+    .filter(Boolean) as string[]
+
+  // Need duplication for seamless loop
+  const loopItems = [...labels, ...labels, ...labels]
 
   return (
-    <section className="py-12 bg-gray-50 border-y border-gray-200">
-      <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-        <span className="text-sm font-bold text-black whitespace-nowrap">{title}</span>
+    <section className="nbx-trusted">
+      <div className="nbx-trusted__inner">
+        <div className="nbx-trusted__title">{title}</div>
 
-        <div className="w-full overflow-hidden relative">
-          <div className="flex items-center justify-around md:justify-end gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            {(data.trustedBy || []).map((c: any, i: number) => (
-              <div
-                key={i}
-                className="h-8 flex items-center font-bold tracking-tighter text-gray-800 text-xl"
-              >
-                {lang === 'ar' ? c.name_ar : c.name_en}
-              </div>
+        <div className="nbx-trusted__marquee" aria-label="Trusted by companies">
+          <div className="nbx-trusted__track">
+            {loopItems.map((name, idx) => (
+              <span className="nbx-trusted__item" key={`${name}-${idx}`}>
+                {lang === 'en' ? name.toUpperCase() : name}
+              </span>
             ))}
           </div>
         </div>

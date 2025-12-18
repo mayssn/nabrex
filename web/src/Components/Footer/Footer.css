@@ -1,0 +1,185 @@
+.nbx-footer {
+  background: #000;
+  color: #fff;
+  padding: 60px 0 40px;
+  position: relative;
+}
+
+.nbx-footer__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+.nbx-footer__title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1.05;
+  margin: 0 0 34px 0;
+}
+
+/* ✅ TWO COLUMN LAYOUT (like your reference) */
+.nbx-footer__twoCol {
+  display: grid;
+  grid-template-columns: 520px 1fr; /* left has content width, right fills */
+  align-items: start;
+  padding-bottom: 34px;
+}
+
+/* Left stack */
+.nbx-footer__left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Right aligned location */
+.nbx-footer__right {
+  justify-self: end;
+  text-align: right;
+  max-width: 420px;
+  margin-top: 40px;
+}
+
+.nbx-footer__block {
+  min-width: 0;
+}
+
+.nbx-footer__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 0px;
+}
+
+.nbx-footer__value {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.35;
+}
+
+/* copy hover square */
+.nbx-footer__copyBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 8px;
+  border-radius: 0px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+  text-decoration: none;
+  text-align: left;
+}
+
+.nbx-footer__copyBtn:hover {
+  background: rgba(233, 233, 233, 0.6);
+  width: 240px;
+  color: rgba(0, 0, 0, 0.92);
+}
+
+.nbx-footer__location {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0px;
+}
+
+.nbx-footer__maps {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
+}
+
+.nbx-footer__maps:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.85);
+}
+
+.nbx-footer__divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* WhatsApp hidden on desktop */
+.nbx-footer__whatsapp {
+  display: none;
+}
+
+/* Toast */
+.nbx-footer__toast {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 10px;
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+/* RTL */
+[dir='rtl'] .nbx-footer__right {
+  justify-self: start;
+  text-align: left;
+}
+[dir='rtl'] .nbx-footer__copyBtn {
+  text-align: right;
+}
+
+/* ✅ Mobile: stack */
+@media (max-width: 768px) {
+  .nbx-footer {
+    padding: 50px 0 36px;
+  }
+
+  .nbx-footer__title {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .nbx-footer__twoCol {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 26px;
+  }
+
+  .nbx-footer__right {
+    justify-self: start;
+    text-align: left;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  [dir='rtl'] .nbx-footer__right {
+    text-align: right;
+  }
+
+  /* WhatsApp ONLY on mobile */
+  .nbx-footer__whatsapp {
+    display: inline-flex;
+    margin-top: 8px;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    opacity: 0.9;
+  }
+}

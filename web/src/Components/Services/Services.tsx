@@ -1,67 +1,78 @@
-import type {Lang} from '../../pages/Home/Home'
-import {urlFor} from '../../lib/sanity'
+import type {Lang} from '@/pages/Home/Home'
+import {urlFor} from '@/lib/sanity'
+import './Services.css'
 
-export default function Services({data, lang}: {data: any; lang: Lang}) {
+type Props = {
+  data: any
+  lang: Lang
+}
+
+export default function Services({data, lang}: Props) {
   const title = lang === 'ar' ? data.servicesTitle_ar : data.servicesTitle_en
   const subtitle = lang === 'ar' ? data.servicesSubtitle_ar : data.servicesSubtitle_en
 
-  return (
-    <section className="relative py-32 bg-black text-white">
-      <div className="container mx-auto px-6 max-w-6xl relative z-10">
-        <div className="text-center mb-20">
-          <h2 className="text-3xl md:text-5xl font-serif font-light mb-6 text-white">{title}</h2>
-          <p className="text-gray-400 font-light text-sm tracking-wide max-w-lg mx-auto">
-            {subtitle}
-          </p>
-        </div>
+  const services = Array.isArray(data.services) ? data.services : []
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {(data.services || []).map((s: any, i: number) => {
-            const img = s.image ? urlFor(s.image).width(1200).url() : ''
-            const t = lang === 'ar' ? s.title_ar : s.title_en
-            const tx = lang === 'ar' ? s.text_ar : s.text_en
+  return (
+    <section className="nbx-services">
+      <div className="nbx-services__bg" />
+
+      <div className="nbx-services__inner">
+        <header className="nbx-services__header">
+          <h2 className="nbx-services__title">{title}</h2>
+          {subtitle && <p className="nbx-services__subtitle">{subtitle}</p>}
+        </header>
+
+        <div className="nbx-services__grid">
+          {services.slice(0, 3).map((s: any, idx: number) => {
+            const serviceTitle = lang === 'ar' ? s.title_ar : s.title_en
+            const serviceText = lang === 'ar' ? s.text_ar : s.text_en
+
+            const imageUrl = s.image ? urlFor(s.image).width(1200).height(900).url() : ''
+
+            // Prefer link1, fallback to link2
+            const link1Url = s.link1Url || ''
+            const link2Url = s.link2Url || ''
+            const ctaUrl = link1Url || link2Url
+
+            const ctaLabel =
+              (link1Url
+                ? lang === 'ar'
+                  ? s.link1Label_ar
+                  : s.link1Label_en
+                : lang === 'ar'
+                  ? s.link2Label_ar
+                  : s.link2Label_en) || ''
 
             return (
-              <div key={i} className="group cursor-pointer">
-                <div className="aspect-[4/3] overflow-hidden bg-gray-900 mb-6 grayscale relative">
-                  <div
-                    className="w-full h-full bg-cover bg-center opacity-60 group-hover:opacity-80 transition-all duration-700 group-hover:scale-105"
-                    style={{backgroundImage: img ? `url('${img}')` : undefined}}
-                  />
+              <div className="nbx-service" key={idx}>
+                <div className="nbx-service__media">
+                  {imageUrl ? (
+                    <div
+                      className="nbx-service__img"
+                      style={{backgroundImage: `url('${imageUrl}')`}}
+                    />
+                  ) : (
+                    <div className="nbx-service__img nbx-service__img--empty" />
+                  )}
                 </div>
 
-                <h3 className="text-lg font-bold mb-3">{t}</h3>
-                <p className="text-gray-500 text-xs leading-relaxed max-w-xs">{tx}</p>
+                <h3 className="nbx-service__title">{serviceTitle}</h3>
+                <p className="nbx-service__text">{serviceText}</p>
 
-                <div className="mt-4 flex gap-4 text-xs text-gray-300">
-                  {s.link1Url ? (
-                    <a
-                      className="hover:text-white"
-                      href={s.link1Url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {lang === 'ar' ? s.link1Label_ar : s.link1Label_en}
-                    </a>
-                  ) : null}
-                  {s.link2Url ? (
-                    <a
-                      className="hover:text-white"
-                      href={s.link2Url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {lang === 'ar' ? s.link2Label_ar : s.link2Label_en}
-                    </a>
-                  ) : null}
-                </div>
+                {ctaUrl && ctaLabel && (
+                  <a className="nbx-service__cta" href={ctaUrl} target="_blank" rel="noreferrer">
+                    {ctaLabel}
+                    <span className="nbx-service__arrow" aria-hidden>
+                      →
+                    </span>
+                  </a>
+                )}
               </div>
             )
           })}
         </div>
       </div>
-
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-900/20 via-black to-black pointer-events-none" />
     </section>
   )
 }

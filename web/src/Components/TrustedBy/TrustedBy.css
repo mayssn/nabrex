@@ -1,0 +1,111 @@
+.nbx-trusted {
+  background: #f5f5f5;
+  border-top: 1px solid #e6e6e6;
+  border-bottom: 1px solid #e6e6e6;
+  padding: 18px 0;
+}
+
+.nbx-trusted__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  grid-template-areas: 'title marquee';
+  align-items: center;
+  gap: 18px;
+}
+
+.nbx-trusted__title {
+  grid-area: title;
+}
+.nbx-trusted__marquee {
+  grid-area: marquee;
+}
+
+/* RTL: swap areas, keep column sizes */
+[dir='rtl'] .nbx-trusted__inner {
+  grid-template-areas: 'marquee title';
+}
+
+[dir='rtl'] .nbx-trusted__title {
+  text-align: right;
+}
+
+/* left title */
+.nbx-trusted__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0b0b0b;
+  white-space: nowrap;
+}
+
+/* marquee window */
+.nbx-trusted__marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* scrolling track */
+.nbx-trusted__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 46px;
+  white-space: nowrap;
+
+  opacity: 0.75;
+  filter: grayscale(100%);
+  animation: nbx-marquee 22s linear infinite;
+}
+
+/* pause on hover (optional) */
+.nbx-trusted__marquee:hover .nbx-trusted__track {
+  animation-play-state: paused;
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* company name style */
+.nbx-trusted__item {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 0.06em;
+}
+
+/* some variation like reference (subtle) */
+.nbx-trusted__item:nth-child(even) {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+/* RTL: title on the right, marquee on the left */
+[dir='rtl'] .nbx-trusted__inner {
+  grid-template-columns: 1fr 160px;
+}
+[dir='rtl'] .nbx-trusted__title {
+  text-align: right;
+}
+
+/* Animation: move left forever */
+@keyframes nbx-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* Mobile: stack title above (optional) */
+@media (max-width: 640px) {
+  .nbx-trusted__inner {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .nbx-trusted__title {
+    text-align: center;
+  }
+}

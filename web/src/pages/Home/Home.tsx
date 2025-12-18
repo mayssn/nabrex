@@ -15,7 +15,16 @@ export default function Home() {
   const [data, setData] = useState<any>(null)
 
   useEffect(() => {
-    sanity.fetch(LANDING_PAGE_QUERY).then(setData)
+    sanity.fetch(LANDING_PAGE_QUERY)
+      .then(setData)
+      .catch((err) => {
+        // avoid uncaught promise and log useful info
+        // CORS/403 will show here if origin isn't whitelisted in Sanity
+        // keep the UI in a safe state
+        // eslint-disable-next-line no-console
+        console.error('Sanity fetch error', err)
+        setData(null)
+      })
   }, [])
 
   // ✅ also set document language for better font/RTL behavior
@@ -42,7 +51,17 @@ export default function Home() {
       <Services data={data} lang={lang} />
       <About data={data} lang={lang} />
       <TrustedBy data={data} lang={lang} />
-      <Footer data={data} lang={lang} />
+      <Footer
+        title={lang === 'ar' ? data.footerTitle_ar : data.footerTitle_en}
+        email={data.emailAddress}
+        phoneDisplay={lang === 'ar' ? data.phoneNumber_ar : data.phoneNumber_en}
+        phoneHref={`tel:${(lang === 'ar' ? data.phoneNumber_ar : data.phoneNumber_en).replace(/[^+0-9]/g, '')}`}
+        locationText={lang === 'ar' ? data.locationText_ar : data.locationText_en}
+        mapsHref={data.mapsUrl}
+        mapsLabel={lang === 'ar' ? data.mapsLabel_ar : data.mapsLabel_en}
+        whatsappHref={`https://wa.me/${(lang === 'ar' ? data.phoneNumber_ar : data.phoneNumber_en).replace(/[^0-9]/g, '')}`}
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      />
     </div>
   )
 }

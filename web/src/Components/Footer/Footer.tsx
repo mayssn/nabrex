@@ -1,78 +1,128 @@
-import type {Lang} from '../../pages/Home/Home'
+import {useEffect, useMemo, useState} from 'react'
+import './Footer.css'
 
-export default function Footer({data, lang}: {data: any; lang: Lang}) {
-  const footerTitle = lang === 'ar' ? data.footerTitle_ar : data.footerTitle_en
+type Props = {
+  title: string
 
-  const emailTitle = lang === 'ar' ? data.emailTitle_ar : data.emailTitle_en
-  const phoneTitle = lang === 'ar' ? data.phoneTitle_ar : data.phoneTitle_en
-  const locTitle = lang === 'ar' ? data.locationTitle_ar : data.locationTitle_en
+  emailLabel?: string
+  phoneLabel?: string
+  locationLabel?: string
 
-  const phoneNumber = lang === 'ar' ? data.phoneNumber_ar : data.phoneNumber_en
-  const phoneText = lang === 'ar' ? data.phoneText_ar : data.phoneText_en
+  email: string
 
-  const locationText = lang === 'ar' ? data.locationText_ar : data.locationText_en
-  const mapsLabel = lang === 'ar' ? data.mapsLabel_ar : data.mapsLabel_en
+  phoneDisplay: string // "+962 777 333 808"
+  phoneCopyValue?: string // "+962777333808" (optional)
+  phoneHref: string // "tel:+962777333808"
+
+  locationText: string // "Quesimeh , Amman"
+  mapsLabel?: string // "Open Maps"
+  mapsHref: string
+
+  whatsappLabel?: string
+  whatsappHref: string
+
+  dir?: 'ltr' | 'rtl'
+}
+
+export default function Footer({
+  title,
+  emailLabel = 'INQUIRIES',
+  phoneLabel = 'PHONE',
+  locationLabel = 'LOCATION',
+  email,
+  phoneDisplay,
+  phoneCopyValue,
+  phoneHref,
+  locationText,
+  mapsLabel = 'Open Maps',
+  mapsHref,
+  whatsappLabel = 'Chat on WhatsApp >',
+  whatsappHref,
+  dir = 'ltr',
+}: Props) {
+  const [toast, setToast] = useState('')
+  const [isMobilePointer, setIsMobilePointer] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia('(pointer: coarse)')
+    const update = () => setIsMobilePointer(mq.matches)
+    update()
+    mq.addEventListener?.('change', update)
+    return () => mq.removeEventListener?.('change', update)
+  }, [])
+
+  const copy = async (text: string, msg: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setToast(msg)
+      window.setTimeout(() => setToast(''), 1400)
+    } catch {}
+  }
+
+  const phoneToCopy = useMemo(() => phoneCopyValue || phoneDisplay, [phoneCopyValue, phoneDisplay])
 
   return (
-    <footer className="bg-black text-white pt-24 pb-12">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-start border-b border-gray-800 pb-20 mb-12">
-          <div className="w-full flex flex-col md:flex-row justify-between items-start md:items-end">
-            <div className="mb-10 md:mb-0">
-              <h2 className="text-3xl md:text-5xl font-serif font-light mb-8">{footerTitle}</h2>
+    <footer className="nbx-footer" dir={dir}>
+      <div className="nbx-footer__inner">
+        <h2 className="nbx-footer__title">{title}</h2>
 
-              <div className="space-y-6 font-light text-gray-300 text-lg">
-                <div className="flex flex-col gap-1">
-                  <span className="text-gray-500 text-xs uppercase tracking-widest font-bold mb-1">
-                    {emailTitle}
-                  </span>
-                  <a
-                    className="hover:text-white transition-colors"
-                    href={`mailto:${data.emailAddress}`}
-                  >
-                    {data.emailAddress}
-                  </a>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <span className="text-gray-500 text-xs uppercase tracking-widest font-bold mb-1">
-                    {phoneTitle}
-                  </span>
-                  <a
-                    className="hover:text-white transition-colors"
-                    href={`tel:${data.phoneNumber_en?.replace(/\s/g, '')}`}
-                  >
-                    {phoneNumber}
-                  </a>
-                  {phoneText ? <div className="text-sm text-gray-400">{phoneText}</div> : null}
-                </div>
-              </div>
+        {/* ✅ EXACT structure like your reference */}
+        <div className="nbx-footer__twoCol">
+          {/* LEFT stack */}
+          <div className="nbx-footer__left">
+            <div className="nbx-footer__block">
+              <div className="nbx-footer__label">{emailLabel}</div>
+              <button
+                className="nbx-footer__copyBtn nbx-footer__value"
+                type="button"
+                onClick={() => copy(email, 'Copied email')}
+              >
+                {email}
+              </button>
             </div>
 
-            <div className="flex flex-col gap-1 text-right w-full md:w-auto self-start md:self-end">
-              <span className="text-gray-500 text-xs uppercase tracking-widest font-bold mb-2 md:mb-1">
-                {locTitle}
-              </span>
-              <div className="font-light text-gray-300 text-lg flex flex-col md:items-end">
-                <span>{locationText}</span>
-                {data.mapsUrl ? (
-                  <a
-                    className="italic text-white border-b border-white/50 pb-0.5 hover:border-white w-max mt-2 md:mt-1"
-                    href={data.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {mapsLabel}
-                  </a>
-                ) : null}
-              </div>
+            <div className="nbx-footer__block">
+              <div className="nbx-footer__label">{phoneLabel}</div>
+
+              {isMobilePointer ? (
+                <a className="nbx-footer__copyBtn nbx-footer__value" href={phoneHref}>
+                  {phoneDisplay}
+                </a>
+              ) : (
+                <button
+                  className="nbx-footer__copyBtn nbx-footer__value"
+                  type="button"
+                  onClick={() => copy(phoneToCopy, 'Copied number')}
+                >
+                  {phoneDisplay}
+                </button>
+              )}
+
+              {/* WhatsApp: only mobile */}
+              <a
+                className="nbx-footer__whatsapp"
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {whatsappLabel}
+              </a>
             </div>
+          </div>
+
+          {/* RIGHT location */}
+          <div className="nbx-footer__right">
+            <div className="nbx-footer__label">{locationLabel}</div>
+            <div className="nbx-footer__location">{locationText}</div>
+            <a className="nbx-footer__maps" href={mapsHref} target="_blank" rel="noreferrer">
+              {mapsLabel}
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 uppercase tracking-widest">
-          <p>© {new Date().getFullYear()} Nabrex Group</p>
-        </div>
+        <div className="nbx-footer__divider" />
+        {toast ? <div className="nbx-footer__toast">{toast}</div> : null}
       </div>
     </footer>
   )
