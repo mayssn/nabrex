@@ -1,15 +1,241 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* =========================
+   GLOBAL RESET
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #0b0b0b;
+
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+
+  font-weight: 400;
+  line-height: 1.55;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+
+  overflow-x: hidden;
+}
+
+/* =========================
+   ARABIC (RTL) OVERRIDES
+========================= */
+
+[dir='rtl'] body {
+  font-family:
+    'Noto Naskh Arabic',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+
+  line-height: 1.8;
+}
+
+/* Fix Arabic UI clipping (labels / toggles) */
+[dir='rtl'] .nbx-lang-toggle {
+  line-height: 1.6;
+  padding-top: 2px;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================
+   TOKENS (match reference)
+========================= */
+:root {
+  --bg: #ffffff;
+  --fg: #0b0b0b;
+
+  --muted: #6b7280; /* gray for helper text */
+  --muted2: #9ca3af;
+
+  --panel: #ffffff;
+  --line: rgba(0, 0, 0, 0.1);
+
+  --shadow-lg: 0 30px 90px rgba(0, 0, 0, 0.2);
+
+  --max: 1180px;
+  --pad: 24px;
+
+  --serif: 'Playfair Display', serif;
+  --sans:
+    'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* =========================
+   LAYOUT HELPERS
+========================= */
+.nbx-page {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.nbx-container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.nbx-section {
+  padding: 96px 0;
+}
+
+@media (max-width: 768px) {
+  .nbx-section {
+    padding: 72px 0;
   }
-  .grayscale-img {
-    filter: grayscale(100%) contrast(1.2);
+}
+
+/* =========================
+   TYPOGRAPHY (reference style)
+========================= */
+.nbx-h1,
+.nbx-h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.nbx-h2 {
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+@media (max-width: 768px) {
+  .nbx-h2 {
+    font-size: 34px;
   }
-  .grayscale-soft {
-    filter: grayscale(100%) opacity(0.8);
+}
+
+.nbx-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0 0 10px 0;
+}
+
+.nbx-body {
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  color: #222;
+}
+
+@media (max-width: 768px) {
+  .nbx-body {
+    font-size: 16px;
   }
+}
+
+.nbx-caption {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+
+/* =========================
+   BLACK SECTIONS (services/footer)
+========================= */
+.nbx-dark {
+  background: #000;
+  color: #fff;
+}
+
+.nbx-dark .nbx-body {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nbx-dark .nbx-caption {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* =========================
+   EFFECTS
+========================= */
+.nbx-grayscale {
+  filter: grayscale(100%);
+}
+
+.nbx-softwash {
+  position: relative;
+}
+.nbx-softwash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55); /* like your hero */
+  pointer-events: none;
+}
+
+/* =========================
+   LANGUAGE TOGGLE (minimal label)
+========================= */
+.nbx-lang-toggle {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  z-index: 50;
+  background: transparent;
+  border: 0;
+  padding: 0px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #000;
+  opacity: 0.6;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.nbx-lang-toggle:hover {
+  opacity: 1;
+}
+
+/* =========================
+   RTL SUPPORT (basic)
+========================= */
+[dir='rtl'] {
+  font-family: var(--sans); /* swap later if you choose Arabic font */
+}
+
+[dir='rtl'] .nbx-lang-toggle {
+  right: 32px;
 }

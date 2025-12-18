@@ -1,11 +1,12 @@
 import {useEffect, useState} from 'react'
-import {sanity} from '../../lib/sanity'
-import {LANDING_PAGE_QUERY} from '../../lib/queries'
-import Hero from '../../Components/Hero/Hero'
-import Services from '../../components/Services/Services'
-import About from '../../components/About/About/'
-import TrustedBy from '../../components/TrustedBy/TrustedBy'
-import Footer from '../../components/Footer/Footer'
+import {sanity} from '@/lib/sanity'
+import {LANDING_PAGE_QUERY} from '@/lib/queries'
+import Hero from '@/components/Hero/Hero'
+import Services from '@/components/Services/Services'
+import About from '@/components/About/About'
+import TrustedBy from '@/components/TrustedBy/TrustedBy'
+import Footer from '@/components/Footer/Footer'
+import './Home.css'
 
 export type Lang = 'en' | 'ar'
 
@@ -17,17 +18,22 @@ export default function Home() {
     sanity.fetch(LANDING_PAGE_QUERY).then(setData)
   }, [])
 
-  if (!data) return <div className="p-6">Loading…</div>
+  // ✅ also set document language for better font/RTL behavior
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+  }, [lang])
+
+  if (!data) return <div style={{padding: 24}}>Loading…</div>
 
   return (
-    <div
-      dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="bg-white text-black font-sans antialiased overflow-x-hidden"
-    >
-      {/* language toggle (hardcoded like you wanted) */}
+    <div className="nbx-page">
+      {/* minimal language toggle */}
       <button
+        type="button"
         onClick={() => setLang((p) => (p === 'en' ? 'ar' : 'en'))}
-        className="fixed top-6 right-8 z-50 mix-blend-difference text-white text-xs font-bold uppercase tracking-widest hidden md:block opacity-60 hover:opacity-100"
+        className="nbx-lang-toggle"
+        aria-label="Toggle language"
       >
         {lang === 'en' ? 'العربية' : 'English'}
       </button>
