@@ -1,15 +1,22 @@
 import {createClient} from '@sanity/client'
-import imageUrlBuilder from '@sanity/image-url'
+import {createImageUrlBuilder} from '@sanity/image-url'
+
+const projectId = import.meta.env.VITE_SANITY_PROJECT_ID || '0qj2q8pe'
+const dataset = import.meta.env.VITE_SANITY_DATASET || 'production'
+const apiVersion = import.meta.env.VITE_SANITY_API_VERSION || '2025-01-01'
+const token = import.meta.env.VITE_SANITY_API_TOKEN
 
 export const client = createClient({
-  projectId: '0qj2q8pe',
-  dataset: 'production',
-  apiVersion: '2024-01-01',
-  useCdn: true,
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: token ? false : true,
+  perspective: 'published',
+  ...(token && {token}),
 })
 
-const builder = imageUrlBuilder(client)
+// keep your old name working:
+export const sanity = client
 
-export function urlFor(source: any) {
-  return builder.image(source)
-}
+const builder = createImageUrlBuilder(client)
+export const urlFor = (source: any) => builder.image(source)
