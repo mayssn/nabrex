@@ -1,4 +1,6 @@
 .nbx-trusted {
+  --nbx-marquee-duration: 22s;
+
   background: #f5f5f5;
   border-top: 1px solid #e6e6e6;
   border-bottom: 1px solid #e6e6e6;
@@ -57,7 +59,7 @@
 
   opacity: 0.75;
   filter: grayscale(100%);
-  animation: nbx-marquee 22s linear infinite;
+  animation: nbx-marquee var(--nbx-marquee-duration) linear infinite;
 }
 
 /* pause on hover (optional) */
@@ -100,7 +102,17 @@
 }
 
 /* Mobile: stack title above (optional) */
+@media (max-width: 1024px) {
+  .nbx-trusted {
+    --nbx-marquee-duration: 32s;
+  }
+}
+
 @media (max-width: 640px) {
+  .nbx-trusted {
+    --nbx-marquee-duration: 48s;
+  }
+
   .nbx-trusted__inner {
     grid-template-columns: 1fr;
     gap: 10px;

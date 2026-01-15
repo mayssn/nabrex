@@ -4,9 +4,11 @@ import {LANDING_PAGE_QUERY} from '@/lib/queries'
 
 import Hero from '@/components/Hero/Hero'
 import Services from '@/components/Services/Services'
+import Partners from '@/components/Partners/Partners'
 import About from '@/components/About/About'
 import TrustedBy from '@/components/TrustedBy/TrustedBy'
 import Footer from '@/components/Footer/Footer'
+import ContactOverlay from '@/components/ContactOverlay/ContactOverlay'
 
 import type {Lang} from '@/App'
 import './Home.css'
@@ -43,6 +45,37 @@ export default function Home({lang, setLang}: Props) {
     return () => window.removeEventListener('nbx:openContactOverlay', open)
   }, [])
 
+  // Update SEO meta tags from Sanity
+  useEffect(() => {
+    if (!data) return
+
+    const title = lang === 'ar' ? data.seoTitle_ar : data.seoTitle_en
+    const customDesc = lang === 'ar' ? data.seoDesc_ar : data.seoDesc_en
+
+    // Hardcoded base description
+    const baseDesc =
+      lang === 'ar'
+        ? 'معدات مزارع الألبان والنقل المبرد في الأردن'
+        : 'Authorized dealer of Thermo King, World Wide Sires, génia, UVMILK, Coburn in Jordan. Dairy farming equipment, milking machines, refrigerated transport, bovine genetics.'
+
+    // Combine hardcoded + custom (if provided)
+    const fullDesc = customDesc ? `${baseDesc} ${customDesc}` : baseDesc
+
+    // Update title
+    if (title) {
+      document.title = title
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', title)
+      document.querySelector('meta[property="twitter:title"]')?.setAttribute('content', title)
+    }
+
+    // Update description
+    document.querySelector('meta[name="description"]')?.setAttribute('content', fullDesc)
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', fullDesc)
+    document
+      .querySelector('meta[property="twitter:description"]')
+      ?.setAttribute('content', fullDesc)
+  }, [data, lang])
+
   if (!data) return <div style={{padding: 24}}>Loading…</div>
 
   const phoneDisplay = lang === 'ar' ? data.phoneNumber_ar : data.phoneNumber_en
@@ -60,31 +93,23 @@ export default function Home({lang, setLang}: Props) {
         {lang === 'en' ? 'العربية' : 'English'}
       </button>
 
-      {/* Contact overlay */}
-      {isContactOpen && (
-        <div className="nbx-contact-overlay" onClick={() => setIsContactOpen(false)}>
-          <div className="nbx-contact-card" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="nbx-contact-close"
-              onClick={() => setIsContactOpen(false)}
-            >
-              ✕
-            </button>
-
-            <h3>{lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}</h3>
-
-            <a href={`mailto:${data.emailAddress}`}>{data.emailAddress}</a>
-            <a href={phoneHref}>{phoneDisplay}</a>
-            <a href={whatsappHref} target="_blank" rel="noreferrer">
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      )}
+      {/* Contact overlay (use component so its CSS applies) */}
+      <ContactOverlay
+        open={isContactOpen}
+        onClose={() => setIsContactOpen(false)}
+        title={lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
+        email={data.emailAddress}
+        phoneDisplay={phoneDisplay}
+        phoneHref={phoneHref}
+        locationText={lang === 'ar' ? data.locationText_ar : data.locationText_en}
+        mapsHref={data.mapsUrl}
+        whatsappHref={whatsappHref}
+        dir={lang === 'ar' ? 'rtl' : 'ltr'}
+      />
 
       <Hero data={data} lang={lang} />
       <Services data={data} lang={lang} />
+      <Partners data={data} lang={lang} />
       <About data={data} lang={lang} />
       <TrustedBy data={data} lang={lang} />
 

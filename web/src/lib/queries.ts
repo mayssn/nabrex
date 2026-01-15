@@ -14,6 +14,12 @@ export const LANDING_PAGE_QUERY = `*[_type=="landingPage"][0]{
     link2Label_en, link2Label_ar, link2Url
   },
 
+  partnersTitle_en, partnersTitle_ar,
+  partnerLogos[]{
+    asset,
+    alt
+  },
+
   aboutTitle_en, aboutTitle_ar,
   aboutText_en, aboutText_ar,
 
@@ -31,5 +37,9 @@ export const LANDING_PAGE_QUERY = `*[_type=="landingPage"][0]{
   locationTitle_en, locationTitle_ar,
   locationText_en, locationText_ar,
   mapsLabel_en, mapsLabel_ar,
-  mapsUrl
+  mapsUrl,
+
+  seoTitle_en, seoTitle_ar,
+  seoDesc_en, seoDesc_ar,
+  ogImage
 }`

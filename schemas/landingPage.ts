@@ -87,6 +87,43 @@ export default defineType({
     }),
 
     /* =========================
+       PARTNERS / REPRESENTATIVES
+    ========================= */
+
+    defineField({
+      name: 'partnersTitle_en',
+      title: 'Partners Title (EN)',
+      type: 'string',
+      description: 'e.g., "Representing" or "Our Partners"',
+    }),
+    defineField({
+      name: 'partnersTitle_ar',
+      title: 'Partners Title (AR)',
+      type: 'string',
+    }),
+
+    defineField({
+      name: 'partnerLogos',
+      title: 'Partner Logos',
+      type: 'array',
+      description: 'Upload multiple logos at once (drag & drop supported)',
+      of: [
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt Text (Company Name)',
+              type: 'string',
+              description: 'For accessibility and SEO',
+            }),
+          ],
+        },
+      ],
+    }),
+
+    /* =========================
        ABOUT
     ========================= */
 
