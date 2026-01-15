@@ -36,7 +36,7 @@ export default function Services({data, lang}: Props) {
         </header>
 
         <div className="nbx-services__grid">
-          {services.slice(0, 3).map((s: any, idx: number) => {
+          {services.slice(0, 4).map((s: any, idx: number) => {
             const serviceTitle = lang === 'ar' ? s.title_ar : s.title_en
             const serviceText = lang === 'ar' ? s.text_ar : s.text_en
 
