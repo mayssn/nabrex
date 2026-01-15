@@ -10,7 +10,7 @@ export default function Hero({data, lang}: {data: any; lang: Lang}) {
   const logoUrl = data.logo ? urlFor(data.logo).width(520).url() : ''
 
   return (
-    <section 
+    <section
       className="nbx-hero"
       onClick={() => {
         const el = document.getElementById('services')
