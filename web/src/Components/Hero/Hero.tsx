@@ -1,8 +1,7 @@
 import type {Lang} from '@/pages/Home/Home'
 import {urlFor} from '@/lib/sanity'
 import heroVideo from '@/assets/hero.mov'
-// optional poster file from assets:
-// import heroPoster from "@/assets/hero-poster.jpg";
+import heroPoster from '@/assets/hero.png'
 
 import './Hero.css'
 
@@ -25,7 +24,7 @@ export default function Hero({data, lang}: {data: any; lang: Lang}) {
         muted
         loop
         playsInline
-        // poster={heroPoster}
+        poster={heroPoster}
       />
 
       <div className="nbx-hero__card">
